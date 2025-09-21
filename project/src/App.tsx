@@ -133,6 +133,8 @@ function App() {
           <div className="text-center mb-16">
             <h2 className="text-4xl sm:text-5xl font-bold mb-6">
               <span className="bg-gradient-to-r from-primary-blue to-primary-violet bg-clip-text text-transparent">
+                Why Visionary CEOs
+              </span>
               <br />
               <span className="text-white">Partner With Me</span>
             </h2>
@@ -175,6 +177,11 @@ function App() {
                   <div className="flex items-center mb-6">
                     <div className="p-3 bg-gradient-to-br from-primary-blue/20 to-primary-violet/20 rounded-xl text-primary-blue group-hover:text-primary-blue/75 transition-colors duration-300">
                       {item.icon}
+                    </div>
+                  </div>
+                  <h3 className="text-xl font-bold mb-4 text-white group-hover:text-primary-blue/50 transition-colors duration-300">
+                    {item.title}
+                  </h3>
                   <p className="text-neutral-400 mb-6 leading-relaxed">
                     {item.description}
                   </p>
