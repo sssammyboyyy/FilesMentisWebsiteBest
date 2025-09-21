@@ -40,11 +40,11 @@ const PremiumFooter: React.FC<PremiumFooterProps> = ({ onOpenModal, onOpenCalcul
   ];
 
   return (
-    <footer className="relative bg-gradient-to-b from-gray-900 to-black border-t border-gray-800 overflow-hidden">
+    <footer className="relative bg-gradient-to-b from-neutral-900 to-black border-t border-neutral-800 overflow-hidden">
       {/* Background Effects */}
       <div className="absolute inset-0">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-violet-500/5 rounded-full blur-3xl"></div>
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary-blue/5 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-primary-violet/5 rounded-full blur-3xl"></div>
       </div>
 
       <div className="relative z-10">
@@ -52,24 +52,24 @@ const PremiumFooter: React.FC<PremiumFooterProps> = ({ onOpenModal, onOpenCalcul
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
           {/* Top Section - CTA */}
           <div className="mb-16">
-            <div className="bg-gradient-to-br from-gray-800/50 to-gray-900/50 rounded-2xl border border-gray-700/50 p-8 md:p-12">
+            <div className="bg-gradient-to-br from-neutral-800/50 to-neutral-900/50 rounded-2xl border border-neutral-700/50 p-8 md:p-12">
               <div className="grid md:grid-cols-2 gap-8 items-center">
                 <div>
                   <h3 className="text-3xl font-bold mb-4">
                     <span className="text-white">Ready to Experience</span>{' '}
                     <span className="gradient-text-accent">Freedom of Mind?</span>
                   </h3>
-                  <p className="text-gray-300 text-enhanced mb-6">
+                  <p className="text-neutral-300 leading-relaxed mb-6">
                     Join hundreds of business leaders who've already transformed their operations 
                     with AI automation. Your journey to freedom starts with a single click.
                   </p>
-                  <div className="flex items-center gap-4 text-sm text-gray-400">
+                  <div className="flex items-center gap-4 text-sm text-neutral-400">
                     <div className="flex items-center gap-2">
-                      <Clock className="w-4 h-4 text-green-400" />
+                      <Clock className="w-4 h-4 text-success" />
                       <span>Free 30-min consultation</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Shield className="w-4 h-4 text-green-400" />
+                      <Shield className="w-4 h-4 text-success" />
                       <span>No obligations</span>
                     </div>
                   </div>
@@ -83,7 +83,7 @@ const PremiumFooter: React.FC<PremiumFooterProps> = ({ onOpenModal, onOpenCalcul
                       <span>Or</span>{' '}
                       <button
                         onClick={onOpenCalculator}
-                        className="text-blue-400 hover:text-blue-300 underline transition-colors"
+                        className="text-primary-blue hover:text-primary-blue/75 underline transition-colors"
                       >
                         calculate your ROI first
                       </button>
@@ -100,17 +100,17 @@ const PremiumFooter: React.FC<PremiumFooterProps> = ({ onOpenModal, onOpenCalcul
             <div className="lg:col-span-1">
               <div className="mb-6">
                 <div className="mb-4">
-                  <span className="font-bold text-2xl bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+                  <span className="font-bold text-2xl bg-gradient-to-r from-primary-blue to-cyan-400 bg-clip-text text-transparent">
                     Mentis Liberum
                   </span>
-                  <div className="text-sm text-gray-400 font-medium mt-1">
+                  <div className="text-sm text-neutral-400 font-medium mt-1">
                     AI Business Automation
                   </div>
                 </div>
-                <p className="text-gray-400 mb-4">
+                <p className="text-neutral-400 mb-4">
                   Freedom of Mind, Powered by AI
                 </p>
-                <p className="text-gray-400 text-sm text-enhanced">
+                <p className="text-neutral-400 text-sm leading-relaxed">
                   Transforming businesses through intelligent automation, 
                   delivering unprecedented growth and operational excellence.
                 </p>
@@ -123,8 +123,8 @@ const PremiumFooter: React.FC<PremiumFooterProps> = ({ onOpenModal, onOpenCalcul
                   { icon: <Zap className="w-4 h-4" />, text: "Rapid Implementation" },
                   { icon: <Shield className="w-4 h-4" />, text: "Guaranteed Results" }
                 ].map((benefit, index) => (
-                  <div key={index} className="flex items-center gap-2 text-sm text-gray-400">
-                    <div className="text-blue-400">{benefit.icon}</div>
+                  <div key={index} className="flex items-center gap-2 text-sm text-neutral-400">
+                    <div className="text-primary-blue">{benefit.icon}</div>
                     <span>{benefit.text}</span>
                   </div>
                 ))}
@@ -139,7 +139,7 @@ const PremiumFooter: React.FC<PremiumFooterProps> = ({ onOpenModal, onOpenCalcul
                   <li key={index}>
                     <button
                       onClick={service.action}
-                      className="text-gray-400 hover:text-blue-400 transition-colors duration-300 text-sm flex items-center gap-2 group"
+                      className="text-neutral-400 hover:text-primary-blue transition-colors duration-300 text-sm flex items-center gap-2 group"
                     >
                       <ChevronRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                       <span>{service.name}</span>
@@ -185,18 +185,18 @@ const PremiumFooter: React.FC<PremiumFooterProps> = ({ onOpenModal, onOpenCalcul
               </ul>
 
               {/* Contact Info */}
-              <div className="space-y-3 pt-4 border-t border-gray-800">
+              <div className="space-y-3 pt-4 border-t border-neutral-800">
                 <h5 className="text-sm font-semibold text-white">Get In Touch</h5>
                 <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-xs text-gray-400">
+                  <div className="flex items-center gap-2 text-xs text-neutral-400">
                     <Mail className="w-3 h-3" />
                     <span>hello@mentisliberum.com</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-gray-400">
+                  <div className="flex items-center gap-2 text-xs text-neutral-400">
                     <Phone className="w-3 h-3" />
                     <span>Available via consultation</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-gray-400">
+                  <div className="flex items-center gap-2 text-xs text-neutral-400">
                     <MapPin className="w-3 h-3" />
                     <span>Serving businesses worldwide</span>
                   </div>
@@ -207,7 +207,7 @@ const PremiumFooter: React.FC<PremiumFooterProps> = ({ onOpenModal, onOpenCalcul
 
           {/* Stats Section */}
           <div className="mb-12">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 py-8 border-t border-b border-gray-800">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 py-8 border-t border-b border-neutral-800">
               {[
                 { number: "500+", label: "Processes Automated" },
                 { number: "98%", label: "Client Satisfaction" },
@@ -217,7 +217,7 @@ const PremiumFooter: React.FC<PremiumFooterProps> = ({ onOpenModal, onOpenCalcul
                   <div className="text-2xl md:text-3xl font-bold gradient-text-accent mb-1">
                     {stat.number}
                   </div>
-                  <div className="text-xs text-gray-400">
+                  <div className="text-xs text-neutral-400">
                     {stat.label}
                   </div>
                 </div>
@@ -226,13 +226,13 @@ const PremiumFooter: React.FC<PremiumFooterProps> = ({ onOpenModal, onOpenCalcul
           </div>
 
           {/* Bottom Section */}
-          <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-gray-800">
-            <div className="text-sm text-gray-500 mb-4 md:mb-0">
+          <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-neutral-800">
+            <div className="text-sm text-neutral-500 mb-4 md:mb-0">
               © {currentYear} Mentis Liberum. All rights reserved. Transforming businesses through AI automation.
             </div>
             
-            <div className="flex items-center gap-2 text-gray-500">
-              <div className="w-2 h-2 bg-green-400 rounded-full animate-ping"></div>
+            <div className="flex items-center gap-2 text-neutral-500">
+              <div className="w-2 h-2 bg-success rounded-full animate-ping"></div>
               <span className="text-xs">All systems operational</span>
             </div>
           </div>
