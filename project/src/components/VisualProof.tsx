@@ -196,26 +196,26 @@ const VisualProof: React.FC<VisualProofProps> = ({ onOpenCalculator }) => {
         </div>
 
 
-        <div className="bg-gradient-to-br from-green-900/20 to-green-800/20 border border-green-500/30 rounded-2xl p-8">
-            <h3 className="text-2xl font-bold text-green-400 mb-6 flex items-center gap-2">
+        <div className="bg-gradient-to-br from-green-100 to-green-200 border border-green-200/50 rounded-2xl p-8">
+            <h3 className="text-2xl font-bold text-green-800 mb-6 flex items-center gap-2">
               <div className="w-3 h-3 bg-green-400 rounded-full"></div>
               After Automation
             </h3>
-                          <div className="space-y-4">
-                          {[
-                            "AI handles 70% of tasks with 99.9% accuracy",
-                            "Consistent, premium experience for every customer",
-                            "Predictable, scalable service delivery",
-                            "Growth limited only by market opportunity",
-                            "Revenue multiplied through operational efficiency"
-                          ].map((item, index) => (                <div key={index} className="flex items-start gap-3 p-3 bg-green-900/20 rounded-lg">
+            <div className="space-y-4">
+              {[
+                "AI handles 70% of tasks with 99.9% accuracy",
+                "Consistent, premium experience for every customer",
+                "Predictable, scalable service delivery",
+                "Growth limited only by market opportunity",
+                "Revenue multiplied through operational efficiency"
+              ].map((item, index) => (
+                <div key={index} className="flex items-start gap-3 p-3 bg-green-200/20 rounded-lg">
                   <CheckCircle className="w-5 h-5 text-green-400 mt-0.5 flex-shrink-0" />
-                  <span className="text-gray-300">{item}</span>
+                  <span className="text-neutral-800">{item}</span>
                 </div>
               ))}
             </div>
           </div>
-        </div>
       </div>
     </section>
   );
