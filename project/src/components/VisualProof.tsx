@@ -201,14 +201,14 @@ const VisualProof: React.FC<VisualProofProps> = ({ onOpenCalculator }) => {
               <div className="w-3 h-3 bg-green-400 rounded-full"></div>
               After Automation
             </h3>
-            <div className="space-y-4">
-              {[n                "AI handles 70% of tasks with 99.9% accuracy",
-                "Consistent, premium experience for every customer",
-                "Predictable, scalable service delivery",
-                "Growth limited only by market opportunity",
-                "Revenue multiplied through operational efficiency"
-              ].map((item, index) => (
-                <div key={index} className="flex items-start gap-3 p-3 bg-green-900/20 rounded-lg">
+                          <div className="space-y-4">
+                          {[
+                            "AI handles 70% of tasks with 99.9% accuracy",
+                            "Consistent, premium experience for every customer",
+                            "Predictable, scalable service delivery",
+                            "Growth limited only by market opportunity",
+                            "Revenue multiplied through operational efficiency"
+                          ].map((item, index) => (                <div key={index} className="flex items-start gap-3 p-3 bg-green-900/20 rounded-lg">
                   <CheckCircle className="w-5 h-5 text-green-400 mt-0.5 flex-shrink-0" />
                   <span className="text-gray-300">{item}</span>
                 </div>
