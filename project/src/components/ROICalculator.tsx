@@ -150,11 +150,11 @@ const ROICalculator: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isO
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-gradient-to-br from-gray-800/95 to-gray-900/95 rounded-3xl border border-gray-700/50 shadow-2xl animate-slideUp">
+      <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-gradient-to-br from-gray-100 to-gray-200 rounded-3xl border border-gray-200/50 shadow-2xl animate-slideUp">
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-6 right-6 z-10 p-2 text-gray-400 hover:text-white hover:bg-gray-700/50 rounded-full transition-all duration-300"
+          className="absolute top-6 right-6 z-10 p-2 text-neutral-800 hover:text-black hover:bg-gray-300/50 rounded-full transition-all duration-300"
         >
           <X className="w-6 h-6" />
         </button>
@@ -163,15 +163,15 @@ const ROICalculator: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isO
           {/* Header */}
           <div className="text-center mb-8">
             <div className="flex justify-center mb-4">
-              <div className="p-3 bg-gradient-to-br from-orange-500/20 to-green-500/20 rounded-full">
+              <div className="p-3 bg-gradient-to-br from-orange-200 to-green-200 rounded-full">
                 <Calculator className="w-8 h-8 text-orange-400" />
               </div>
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-              <span className="text-white">AI Automation</span>{' '}
+              <span className="text-neutral-800">AI Automation</span>{' '}
               <span className="gradient-text-accent">ROI Calculator</span>
             </h2>
-            <p className="text-lg text-gray-300 max-w-2xl mx-auto">
+            <p className="text-lg text-neutral-800 max-w-2xl mx-auto">
               Discover the potential return on investment for your business with AI automation
             </p>
           </div>
@@ -182,15 +182,15 @@ const ROICalculator: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isO
               {steps.map((stepItem, index) => (
                 <React.Fragment key={index}>
                   <div className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 ${
-                    step > index + 1 ? 'bg-green-500/20 text-green-400' :
+                    step > index + 1 ? 'bg-green-200 text-green-800' :
                     step === index + 1 ? 'gradient-accent text-white' :
-                    'bg-gray-700 text-gray-400'
+                    'bg-gray-200 text-neutral-800'
                   }`}>
                     {stepItem.icon}
                     <span className="text-sm font-medium hidden sm:inline">{stepItem.title}</span>
                   </div>
                   {index < steps.length - 1 && (
-                    <ArrowRight className={`w-4 h-4 ${step > index + 1 ? 'text-green-400' : 'text-gray-600'}`} />
+                    <ArrowRight className={`w-4 h-4 ${step > index + 1 ? 'text-green-800' : 'text-gray-400'}`} />
                   )}
                 </React.Fragment>
               ))}
@@ -201,11 +201,11 @@ const ROICalculator: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isO
           <div className="max-w-3xl mx-auto">
             {step === 1 && (
               <div className="space-y-6">
-                <h3 className="text-2xl font-bold text-white text-center mb-8">Tell us about your team</h3>
+                <h3 className="text-2xl font-bold text-neutral-800 text-center mb-8">Tell us about your team</h3>
                 
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <label className="block text-sm font-medium text-neutral-800 mb-2">
                       Number of Employees
                     </label>
                     <div className="relative">
@@ -215,18 +215,18 @@ const ROICalculator: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isO
                         max="100"
                         value={calculatorData.employees}
                         onChange={(e) => handleInputChange('employees', parseInt(e.target.value))}
-                        className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer slider"
+                        className="w-full h-2 bg-gray-300 rounded-lg appearance-none cursor-pointer slider"
                       />
-                      <div className="flex justify-between text-sm text-gray-400 mt-1">
+                      <div className="flex justify-between text-sm text-neutral-800 mt-1">
                         <span>1</span>
-                        <span className="font-semibold text-white text-lg">{calculatorData.employees}</span>
+                        <span className="font-semibold text-neutral-800 text-lg">{calculatorData.employees}</span>
                         <span>100+</span>
                       </div>
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <label className="block text-sm font-medium text-neutral-800 mb-2">
                       Average Hourly Rate ($)
                     </label>
                     <div className="relative">
@@ -237,11 +237,11 @@ const ROICalculator: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isO
                         step="5"
                         value={calculatorData.avgHourlyRate}
                         onChange={(e) => handleInputChange('avgHourlyRate', parseInt(e.target.value))}
-                        className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer slider"
+                        className="w-full h-2 bg-gray-300 rounded-lg appearance-none cursor-pointer slider"
                       />
-                      <div className="flex justify-between text-sm text-gray-400 mt-1">
+                      <div className="flex justify-between text-sm text-neutral-800 mt-1">
                         <span>$20</span>
-                        <span className="font-semibold text-white text-lg">${calculatorData.avgHourlyRate}</span>
+                        <span className="font-semibold text-neutral-800 text-lg">${calculatorData.avgHourlyRate}</span>
                         <span>$200+</span>
                       </div>
                     </div>
@@ -261,11 +261,11 @@ const ROICalculator: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isO
 
             {step === 2 && (
               <div className="space-y-6">
-                <h3 className="text-2xl font-bold text-white text-center mb-8">Time spent on manual tasks</h3>
+                <h3 className="text-2xl font-bold text-neutral-800 text-center mb-8">Time spent on manual tasks</h3>
                 
                 <div className="space-y-6">
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <label className="block text-sm font-medium text-neutral-800 mb-2">
                       Hours per week spent on repetitive tasks (per employee)
                     </label>
                     <div className="relative">
@@ -275,18 +275,18 @@ const ROICalculator: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isO
                         max="40"
                         value={calculatorData.hoursPerWeek}
                         onChange={(e) => handleInputChange('hoursPerWeek', parseInt(e.target.value))}
-                        className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer slider"
+                        className="w-full h-2 bg-gray-300 rounded-lg appearance-none cursor-pointer slider"
                       />
-                      <div className="flex justify-between text-sm text-gray-400 mt-1">
+                      <div className="flex justify-between text-sm text-neutral-800 mt-1">
                         <span>1hr</span>
-                        <span className="font-semibold text-white text-lg">{calculatorData.hoursPerWeek} hours</span>
+                        <span className="font-semibold text-neutral-800 text-lg">{calculatorData.hoursPerWeek} hours</span>
                         <span>40hrs</span>
                       </div>
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <label className="block text-sm font-medium text-neutral-800 mb-2">
                       Percentage of tasks that can be automated
                     </label>
                     <div className="relative">
@@ -297,11 +297,11 @@ const ROICalculator: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isO
                         step="5"
                         value={calculatorData.automationPercentage}
                         onChange={(e) => handleInputChange('automationPercentage', parseInt(e.target.value))}
-                        className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer slider"
+                        className="w-full h-2 bg-gray-300 rounded-lg appearance-none cursor-pointer slider"
                       />
-                      <div className="flex justify-between text-sm text-gray-400 mt-1">
+                      <div className="flex justify-between text-sm text-neutral-800 mt-1">
                         <span>10%</span>
-                        <span className="font-semibold text-white text-lg">{calculatorData.automationPercentage}%</span>
+                        <span className="font-semibold text-neutral-800 text-lg">{calculatorData.automationPercentage}%</span>
                         <span>90%</span>
                       </div>
                     </div>
@@ -311,7 +311,7 @@ const ROICalculator: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isO
                 <div className="flex gap-4 justify-center pt-4">
                   <button
                     onClick={() => setStep(1)}
-                    className="px-6 py-3 bg-gray-700 text-white rounded-full font-medium hover:bg-gray-600 transition-colors"
+                    className="px-6 py-3 bg-gray-300 text-neutral-800 rounded-full font-medium hover:bg-gray-400 transition-colors"
                   >
                     Back
                   </button>
@@ -327,10 +327,10 @@ const ROICalculator: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isO
 
             {step === 3 && (
               <div className="space-y-6">
-                <h3 className="text-2xl font-bold text-white text-center mb-8">Business information</h3>
+                <h3 className="text-2xl font-bold text-neutral-800 text-center mb-8">Business information</h3>
                 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-neutral-800 mb-2">
                     Current Monthly Revenue ($)
                   </label>
                   <div className="relative">
@@ -341,11 +341,11 @@ const ROICalculator: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isO
                       step="5000"
                       value={calculatorData.currentMonthlyRevenue}
                       onChange={(e) => handleInputChange('currentMonthlyRevenue', parseInt(e.target.value))}
-                      className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer slider"
+                      className="w-full h-2 bg-gray-300 rounded-lg appearance-none cursor-pointer slider"
                     />
-                    <div className="flex justify-between text-sm text-gray-400 mt-1">
+                    <div className="flex justify-between text-sm text-neutral-800 mt-1">
                       <span>$5K</span>
-                      <span className="font-semibold text-white text-lg">
+                      <span className="font-semibold text-neutral-800 text-lg">
                         ${calculatorData.currentMonthlyRevenue.toLocaleString()}
                       </span>
                       <span>$1M+</span>
@@ -353,24 +353,24 @@ const ROICalculator: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isO
                   </div>
                 </div>
 
-                <div className="bg-gradient-to-br from-blue-500/10 to-violet-500/10 border border-blue-500/30 rounded-lg p-6">
-                  <h4 className="font-semibold text-white mb-3">Current Situation Summary</h4>
+                <div className="bg-gradient-to-br from-blue-100 to-violet-100 border border-blue-200/50 rounded-lg p-6">
+                  <h4 className="font-semibold text-neutral-800 mb-3">Current Situation Summary</h4>
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
-                      <span className="text-gray-400">Team Size:</span>
-                      <span className="text-white ml-2">{calculatorData.employees} employees</span>
+                      <span className="text-neutral-800">Team Size:</span>
+                      <span className="text-neutral-800 ml-2">{calculatorData.employees} employees</span>
                     </div>
                     <div>
-                      <span className="text-gray-400">Manual Hours/Week:</span>
-                      <span className="text-white ml-2">{calculatorData.employees * calculatorData.hoursPerWeek} hours</span>
+                      <span className="text-neutral-800">Manual Hours/Week:</span>
+                      <span className="text-neutral-800 ml-2">{calculatorData.employees * calculatorData.hoursPerWeek} hours</span>
                     </div>
                     <div>
-                      <span className="text-gray-400">Avg Hourly Rate:</span>
-                      <span className="text-white ml-2">${calculatorData.avgHourlyRate}</span>
+                      <span className="text-neutral-800">Avg Hourly Rate:</span>
+                      <span className="text-neutral-800 ml-2">${calculatorData.avgHourlyRate}</span>
                     </div>
                     <div>
-                      <span className="text-gray-400">Automation Potential:</span>
-                      <span className="text-white ml-2">{calculatorData.automationPercentage}%</span>
+                      <span className="text-neutral-800">Automation Potential:</span>
+                      <span className="text-neutral-800 ml-2">{calculatorData.automationPercentage}%</span>
                     </div>
                   </div>
                 </div>
@@ -378,7 +378,7 @@ const ROICalculator: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isO
                 <div className="flex gap-4 justify-center pt-4">
                   <button
                     onClick={() => setStep(2)}
-                    className="px-6 py-3 bg-gray-700 text-white rounded-full font-medium hover:bg-gray-600 transition-colors"
+                    className="px-6 py-3 bg-gray-300 text-neutral-800 rounded-full font-medium hover:bg-gray-400 transition-colors"
                   >
                     Back
                   </button>
@@ -404,82 +404,82 @@ const ROICalculator: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isO
               <div className="space-y-8">
                 <div className="text-center">
                   <h3 className="text-3xl font-bold mb-4">
-                    <span className="text-white">Your AI Automation</span>{' '}
+                    <span className="text-neutral-800">Your AI Automation</span>{' '}
                     <span className="gradient-text-accent">ROI Results</span>
                   </h3>
-                  <p className="text-gray-300">Based on your inputs, here's what AI automation could do for your business:</p>
+                  <p className="text-neutral-800">Based on your inputs, here's what AI automation could do for your business:</p>
                 </div>
 
                 {/* Key Metrics */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-                  <div className="bg-gradient-to-br from-green-500/20 to-green-400/20 border border-green-500/30 rounded-lg p-6 text-center">
+                  <div className="bg-gradient-to-br from-green-100 to-green-200 border border-green-200/50 rounded-lg p-6 text-center">
                     <DollarSign className="w-8 h-8 text-green-400 mx-auto mb-3" />
-                    <div className="text-2xl font-bold text-white mb-1">
+                    <div className="text-2xl font-bold text-neutral-800 mb-1">
                       ${results.annualSavings.toLocaleString()}
                     </div>
-                    <div className="text-sm text-gray-300">Annual Savings</div>
+                    <div className="text-sm text-neutral-800">Annual Savings</div>
                   </div>
 
-                  <div className="bg-gradient-to-br from-blue-500/20 to-blue-400/20 border border-blue-500/30 rounded-lg p-6 text-center">
+                  <div className="bg-gradient-to-br from-blue-100 to-blue-200 border border-blue-200/50 rounded-lg p-6 text-center">
                     <Clock className="w-8 h-8 text-blue-400 mx-auto mb-3" />
-                    <div className="text-2xl font-bold text-white mb-1">
+                    <div className="text-2xl font-bold text-neutral-800 mb-1">
                       {Math.round(results.hoursFreedWeekly)}
                     </div>
-                    <div className="text-sm text-gray-300">Hours Freed Weekly</div>
+                    <div className="text-sm text-neutral-800">Hours Freed Weekly</div>
                   </div>
 
-                  <div className="bg-gradient-to-br from-violet-500/20 to-violet-400/20 border border-violet-500/30 rounded-lg p-6 text-center">
+                  <div className="bg-gradient-to-br from-violet-100 to-violet-200 border border-violet-200/50 rounded-lg p-6 text-center">
                     <TrendingUp className="w-8 h-8 text-violet-400 mx-auto mb-3" />
-                    <div className="text-2xl font-bold text-white mb-1">
+                    <div className="text-2xl font-bold text-neutral-800 mb-1">
                       {Math.round(results.roi)}%
                     </div>
-                    <div className="text-sm text-gray-300">ROI</div>
+                    <div className="text-sm text-neutral-800">ROI</div>
                   </div>
 
-                  <div className="bg-gradient-to-br from-orange-500/20 to-orange-400/20 border border-orange-500/30 rounded-lg p-6 text-center">
+                  <div className="bg-gradient-to-br from-orange-100 to-orange-200 border border-orange-200/50 rounded-lg p-6 text-center">
                     <Zap className="w-8 h-8 text-orange-400 mx-auto mb-3" />
-                    <div className="text-2xl font-bold text-white mb-1">
+                    <div className="text-2xl font-bold text-neutral-800 mb-1">
                       {Math.round(results.paybackMonths)}
                     </div>
-                    <div className="text-sm text-gray-300">Months to Payback</div>
+                    <div className="text-sm text-neutral-800">Months to Payback</div>
                   </div>
                 </div>
 
                 {/* Detailed Breakdown */}
-                <div className="bg-gradient-to-br from-gray-700/50 to-gray-800/50 rounded-lg p-6">
-                  <h4 className="font-semibold text-white mb-4">Detailed Impact Analysis</h4>
+                <div className="bg-gradient-to-br from-gray-200 to-gray-300 rounded-lg p-6">
+                  <h4 className="font-semibold text-neutral-800 mb-4">Detailed Impact Analysis</h4>
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
-                      <h5 className="text-sm font-medium text-gray-300 mb-3">Time Savings</h5>
+                      <h5 className="text-sm font-medium text-neutral-800 mb-3">Time Savings</h5>
                       <ul className="space-y-2 text-sm">
                         <li className="flex justify-between">
-                          <span className="text-gray-400">Weekly hours freed:</span>
-                          <span className="text-white">{Math.round(results.hoursFreedWeekly)} hours</span>
+                          <span className="text-neutral-800">Weekly hours freed:</span>
+                          <span className="text-neutral-800">{Math.round(results.hoursFreedWeekly)} hours</span>
                         </li>
                         <li className="flex justify-between">
-                          <span className="text-gray-400">Monthly hours freed:</span>
-                          <span className="text-white">{Math.round(results.hoursFreedMonthly)} hours</span>
+                          <span className="text-neutral-800">Monthly hours freed:</span>
+                          <span className="text-neutral-800">{Math.round(results.hoursFreedMonthly)} hours</span>
                         </li>
                         <li className="flex justify-between">
-                          <span className="text-gray-400">Annual hours freed:</span>
-                          <span className="text-white">{Math.round(results.hoursFreedMonthly * 12)} hours</span>
+                          <span className="text-neutral-800">Annual hours freed:</span>
+                          <span className="text-neutral-800">{Math.round(results.hoursFreedMonthly * 12)} hours</span>
                         </li>
                       </ul>
                     </div>
                     <div>
-                      <h5 className="text-sm font-medium text-gray-300 mb-3">Financial Impact</h5>
+                      <h5 className="text-sm font-medium text-neutral-800 mb-3">Financial Impact</h5>
                       <ul className="space-y-2 text-sm">
                         <li className="flex justify-between">
-                          <span className="text-gray-400">Monthly savings:</span>
-                          <span className="text-white">${Math.round(results.monthlySavings).toLocaleString()}</span>
+                          <span className="text-neutral-800">Monthly savings:</span>
+                          <span className="text-neutral-800">${Math.round(results.monthlySavings).toLocaleString()}</span>
                         </li>
                         <li className="flex justify-between">
-                          <span className="text-gray-400">Annual savings:</span>
-                          <span className="text-white">${Math.round(results.annualSavings).toLocaleString()}</span>
+                          <span className="text-neutral-800">Annual savings:</span>
+                          <span className="text-neutral-800">${Math.round(results.annualSavings).toLocaleString()}</span>
                         </li>
                         <li className="flex justify-between">
-                          <span className="text-gray-400">Potential growth:</span>
-                          <span className="text-white">{Math.round(results.projectedGrowth)}%</span>
+                          <span className="text-neutral-800">Potential growth:</span>
+                          <span className="text-neutral-800">{Math.round(results.projectedGrowth)}%</span>
                         </li>
                       </ul>
                     </div>
@@ -487,9 +487,9 @@ const ROICalculator: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isO
                 </div>
 
                 {/* CTA */}
-                <div className="text-center bg-gradient-to-br from-blue-500/10 to-violet-500/10 border border-blue-500/30 rounded-lg p-8">
-                  <h4 className="text-xl font-bold text-white mb-3">Ready to Transform Your Business?</h4>
-                  <p className="text-gray-300 mb-6">
+                <div className="text-center bg-gradient-to-br from-blue-100 to-violet-100 border border-blue-200/50 rounded-lg p-8">
+                  <h4 className="text-xl font-bold text-neutral-800 mb-3">Ready to Transform Your Business?</h4>
+                  <p className="text-neutral-800 mb-6">
                     These results are just the beginning. Let's discuss how to make this vision a reality for your business.
                   </p>
                   <button
@@ -509,7 +509,7 @@ const ROICalculator: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isO
                       setStep(1);
                       setResults(null);
                     }}
-                    className="text-gray-400 hover:text-white transition-colors text-sm"
+                    className="text-neutral-800 hover:text-black transition-colors text-sm"
                   >
                     Calculate Again
                   </button>
@@ -521,35 +521,35 @@ const ROICalculator: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isO
               <form onSubmit={handleFormSubmit} className="space-y-6">
                 <div className="text-center mb-8">
                   <h3 className="text-3xl font-bold mb-4">
-                    <span className="text-white">Get Your Custom</span>{' '}
+                    <span className="text-neutral-800">Get Your Custom</span>{' '}
                     <span className="gradient-text-accent">AI Strategy</span>
                   </h3>
-                  <p className="text-gray-300">Based on your ROI results, let's create a personalized automation roadmap for your business.</p>
+                  <p className="text-neutral-800">Based on your ROI results, let's create a personalized automation roadmap for your business.</p>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">Full Name *</label>
+                    <label className="block text-sm font-medium text-neutral-800 mb-2">Full Name *</label>
                     <input
                       type="text"
                       name="name"
                       required
                       value={formData.name}
                       onChange={handleFormChange}
-                      className="w-full px-4 py-3 bg-gray-800/50 border border-gray-600/50 rounded-lg text-white placeholder-gray-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all duration-300"
+                      className="w-full px-4 py-3 bg-gray-200/50 border border-gray-300/50 rounded-lg text-neutral-800 placeholder-gray-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all duration-300"
                       placeholder="Your full name"
                     />
                   </div>
                   
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">Email Address *</label>
+                    <label className="block text-sm font-medium text-neutral-800 mb-2">Email Address *</label>
                     <input
                       type="email"
                       name="email"
                       required
                       value={formData.email}
                       onChange={handleFormChange}
-                      className="w-full px-4 py-3 bg-gray-800/50 border border-gray-600/50 rounded-lg text-white placeholder-gray-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all duration-300"
+                      className="w-full px-4 py-3 bg-gray-200/50 border border-gray-300/50 rounded-lg text-neutral-800 placeholder-gray-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all duration-300"
                       placeholder="your@company.com"
                     />
                   </div>
@@ -557,25 +557,25 @@ const ROICalculator: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isO
 
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">Company Name</label>
+                    <label className="block text-sm font-medium text-neutral-800 mb-2">Company Name</label>
                     <input
                       type="text"
                       name="company"
                       value={formData.company}
                       onChange={handleFormChange}
-                      className="w-full px-4 py-3 bg-gray-800/50 border border-gray-600/50 rounded-lg text-white placeholder-gray-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all duration-300"
+                      className="w-full px-4 py-3 bg-gray-200/50 border border-gray-300/50 rounded-lg text-neutral-800 placeholder-gray-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all duration-300"
                       placeholder="Your company name"
                     />
                   </div>
                   
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">Phone Number</label>
+                    <label className="block text-sm font-medium text-neutral-800 mb-2">Phone Number</label>
                     <input
                       type="tel"
                       name="phone"
                       value={formData.phone}
                       onChange={handleFormChange}
-                      className="w-full px-4 py-3 bg-gray-800/50 border border-gray-600/50 rounded-lg text-white placeholder-gray-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all duration-300"
+                      className="w-full px-4 py-3 bg-gray-200/50 border border-gray-300/50 rounded-lg text-neutral-800 placeholder-gray-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all duration-300"
                       placeholder="(555) 123-4567"
                     />
                   </div>
@@ -583,13 +583,13 @@ const ROICalculator: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isO
 
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">Priority Service *</label>
+                    <label className="block text-sm font-medium text-neutral-800 mb-2">Priority Service *</label>
                     <select
                       name="services"
                       required
                       value={formData.services}
                       onChange={handleFormChange}
-                      className="w-full px-4 py-3 bg-gray-800/50 border border-gray-600/50 rounded-lg text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all duration-300"
+                      className="w-full px-4 py-3 bg-gray-200/50 border border-gray-300/50 rounded-lg text-neutral-800 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all duration-300"
                     >
                       <option value="">Select priority area</option>
                       <option value="process-automation">Process Automation</option>
@@ -601,12 +601,12 @@ const ROICalculator: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isO
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">Timeline</label>
+                    <label className="block text-sm font-medium text-neutral-800 mb-2">Timeline</label>
                     <select
                       name="timeline"
                       value={formData.timeline}
                       onChange={handleFormChange}
-                      className="w-full px-4 py-3 bg-gray-800/50 border border-gray-600/50 rounded-lg text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all duration-300"
+                      className="w-full px-4 py-3 bg-gray-200/50 border border-gray-300/50 rounded-lg text-neutral-800 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all duration-300"
                     >
                       <option value="">Select timeline</option>
                       <option value="immediate">Start immediately</option>
@@ -618,12 +618,12 @@ const ROICalculator: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isO
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Investment Budget</label>
+                  <label className="block text-sm font-medium text-neutral-800 mb-2">Investment Budget</label>
                   <select
                     name="budget"
                     value={formData.budget}
                     onChange={handleFormChange}
-                    className="w-full px-4 py-3 bg-gray-800/50 border border-gray-600/50 rounded-lg text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all duration-300"
+                    className="w-full px-4 py-3 bg-gray-200/50 border border-gray-300/50 rounded-lg text-neutral-800 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all duration-300"
                   >
                     <option value="">Select budget range</option>
                     <option value="under-15k">Under $15,000</option>
@@ -635,37 +635,37 @@ const ROICalculator: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isO
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Current Challenges</label>
+                  <label className="block text-sm font-medium text-neutral-800 mb-2">Current Challenges</label>
                   <textarea
                     name="currentChallenges"
                     rows={4}
                     value={formData.currentChallenges}
                     onChange={handleFormChange}
-                    className="w-full px-4 py-3 bg-gray-800/50 border border-gray-600/50 rounded-lg text-white placeholder-gray-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all duration-300 resize-none"
+                    className="w-full px-4 py-3 bg-gray-200/50 border border-gray-300/50 rounded-lg text-neutral-800 placeholder-gray-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all duration-300 resize-none"
                     placeholder="Describe your biggest operational challenges and what you'd like to achieve with AI automation..."
                   />
                 </div>
 
                 {/* ROI Summary */}
                 {results && (
-                  <div className="bg-gradient-to-br from-orange-500/10 to-green-500/10 border border-orange-500/30 rounded-lg p-6">
-                    <h4 className="font-semibold text-white mb-3">Your Calculated ROI Potential</h4>
+                  <div className="bg-gradient-to-br from-orange-100 to-green-100 border border-orange-200/50 rounded-lg p-6">
+                    <h4 className="font-semibold text-neutral-800 mb-3">Your Calculated ROI Potential</h4>
                     <div className="grid grid-cols-2 gap-4 text-sm">
                       <div className="flex justify-between">
-                        <span className="text-gray-300">Annual Savings:</span>
-                        <span className="text-green-300 font-semibold">${Math.round(results.annualSavings).toLocaleString()}</span>
+                        <span className="text-neutral-800">Annual Savings:</span>
+                        <span className="text-green-800 font-semibold">${Math.round(results.annualSavings).toLocaleString()}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-gray-300">ROI:</span>
-                        <span className="text-green-300 font-semibold">{Math.round(results.roi)}%</span>
+                        <span className="text-neutral-800">ROI:</span>
+                        <span className="text-green-800 font-semibold">{Math.round(results.roi)}%</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-gray-300">Hours Freed Weekly:</span>
-                        <span className="text-green-300 font-semibold">{Math.round(results.hoursFreedWeekly)}</span>
+                        <span className="text-neutral-800">Hours Freed Weekly:</span>
+                        <span className="text-green-800 font-semibold">{Math.round(results.hoursFreedWeekly)}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-gray-300">Payback Time:</span>
-                        <span className="text-green-300 font-semibold">{Math.round(results.paybackMonths)} months</span>
+                        <span className="text-neutral-800">Payback Time:</span>
+                        <span className="text-green-800 font-semibold">{Math.round(results.paybackMonths)} months</span>
                       </div>
                     </div>
                   </div>
@@ -675,7 +675,7 @@ const ROICalculator: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isO
                   <button
                     type="button"
                     onClick={() => setStep(4)}
-                    className="px-6 py-3 bg-gray-700 text-white rounded-full font-medium hover:bg-gray-600 transition-colors"
+                    className="px-6 py-3 bg-gray-300 text-neutral-800 rounded-full font-medium hover:bg-gray-400 transition-colors"
                   >
                     Back to Results
                   </button>
@@ -704,19 +704,19 @@ const ROICalculator: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isO
                 </div>
                 
                 <h3 className="text-3xl font-bold mb-4">
-                  <span className="text-white">Strategy Request</span>{' '}
+                  <span className="text-neutral-800">Strategy Request</span>{' '}
                   <span className="gradient-text-accent">Submitted!</span>
                 </h3>
                 
-                <p className="text-gray-300 max-w-2xl mx-auto text-enhanced mb-8">
+                <p className="text-neutral-800 max-w-2xl mx-auto text-enhanced mb-8">
                   Thank you! Our AI automation experts will analyze your ROI results and current 
                   challenges to create a personalized strategy. You'll receive your custom roadmap 
                   within 24 hours.
                 </p>
                 
-                <div className="bg-gradient-to-br from-blue-500/10 to-violet-500/10 border border-blue-500/30 rounded-lg p-6 max-w-md mx-auto">
-                  <h4 className="font-semibold text-white mb-3">What happens next?</h4>
-                  <ul className="space-y-2 text-sm text-gray-300 text-left">
+                <div className="bg-gradient-to-br from-blue-100 to-violet-100 border border-blue-200/50 rounded-lg p-6 max-w-md mx-auto">
+                  <h4 className="font-semibold text-neutral-800 mb-3">What happens next?</h4>
+                  <ul className="space-y-2 text-sm text-neutral-800 text-left">
                     <li className="flex items-start gap-2">
                       <div className="w-1.5 h-1.5 bg-blue-400 rounded-full mt-2 flex-shrink-0"></div>
                       <span>Our team analyzes your specific situation (2-4 hours)</span>

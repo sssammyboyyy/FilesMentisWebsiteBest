@@ -18,6 +18,9 @@ export default {
           800: '#1f2937',
           900: '#111827',
         },
+        light: {
+          background: '#f8f9fa',
+        },
       },
       spacing: {
         xs: '0.25rem',

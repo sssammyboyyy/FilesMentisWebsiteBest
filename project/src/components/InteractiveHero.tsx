@@ -52,13 +52,13 @@ const InteractiveHero: React.FC<InteractiveHeroProps> = ({ onOpenModal }) => {
           
           {/* Primary wave */}
           <path
-            d={`M0,400 Q${300 + Math.sin(wavePhase) * 100},${350 + Math.cos(wavePhase * 0.7) * 50} 600,400 T1200,400 V800 H0 Z`}
+            d={`M0,200 Q${300 + Math.sin(wavePhase) * 100},${150 + Math.cos(wavePhase * 0.7) * 50} 600,200 T1200,200 V800 H0 Z`}
             fill="url(#wave1)"
           />
           
           {/* Secondary wave */}
           <path
-            d={`M0,450 Q${400 + Math.cos(wavePhase * 1.2) * 80},${380 + Math.sin(wavePhase * 0.8) * 60} 800,450 T1200,450 V800 H0 Z`}
+            d={`M0,250 Q${400 + Math.cos(wavePhase * 1.2) * 80},${180 + Math.sin(wavePhase * 0.8) * 60} 800,250 T1200,250 V800 H0 Z`}
             fill="url(#wave2)"
           />
         </svg>
@@ -98,12 +98,10 @@ const InteractiveHero: React.FC<InteractiveHeroProps> = ({ onOpenModal }) => {
 
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight mt-4 sm:mt-0">
               <span className="bg-gradient-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent">
-                Transform
+                Imagine Your Business
               </span>
               <br />
-              <span className="text-white">Your Business Into a</span>
-              <br />
-              <span className="gradient-text-accent">Revenue Machine</span>
+              <span className="text-white">Running on Autopilot</span>
             </h1>
 
             <p className="text-xl sm:text-2xl text-gray-300 mb-8 max-w-2xl text-enhanced-loose">

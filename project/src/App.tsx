@@ -120,15 +120,64 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white overflow-x-hidden">
+    <div className="min-h-screen bg-light-background text-neutral-800 overflow-x-hidden">
       {/* Header with Logo */}
       <Header onOpenModal={handleModalOpen} />
       
       {/* Interactive Hero Section */}
       <InteractiveHero onOpenModal={handleModalOpen} />
 
+      {/* ROI Calculator Teaser */}
+      <section className="py-20 bg-light-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl border border-gray-200 p-8 text-center">
+            <h3 className="text-2xl font-bold mb-4">
+              <span className="text-neutral-800">Calculate Your</span>{' '}
+              <span className="gradient-text-accent">Potential ROI</span>
+            </h3>
+            <p className="text-neutral-800 mb-6 max-w-2xl mx-auto text-enhanced">
+              Discover how much time and money AI automation could save your business with our interactive ROI calculator.
+            </p>
+            <button 
+              onClick={openCalculator}
+              className="group bg-gradient-to-r from-orange-500 to-green-500 px-8 py-4 rounded-full font-semibold text-white hover:shadow-2xl hover:shadow-orange-500/25 transition-all duration-300 transform hover:scale-105"
+            >
+              <span className="flex items-center gap-2">
+                Launch ROI Calculator
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="py-20 bg-light-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+            {
+              [
+                { metric: "70%", label: "Fewer Manual Tasks" },
+                { metric: "250%", label: "Average ROI" },
+                { metric: "40+", label: "Hours Saved Weekly" },
+                { metric: "3x", label: "Faster Growth" }
+              ].map((item, index) => (
+                <div key={index} className="text-center p-6 bg-gradient-to-br from-gray-100 to-gray-200 rounded-xl border border-gray-200">
+                  <div className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-primary-blue to-cyan-400 bg-clip-text text-transparent mb-2">
+                    {item.metric}
+                  </div>
+                  <div className="text-neutral-800 text-sm">
+                    {item.label}
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
       {/* Value Proposition Section */}
-      <section id="value" className="py-20 bg-gradient-to-b from-black to-neutral-900">
+      <section id="value" className="py-20 bg-light-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl sm:text-5xl font-bold mb-6">
@@ -136,9 +185,9 @@ function App() {
                 Why Visionary CEOs
               </span>
               <br />
-              <span className="text-white">Partner With Me</span>
+              <span className="text-neutral-800">Partner With Me</span>
             </h2>
-            <p className="text-xl text-neutral-300 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xl text-neutral-800 max-w-3xl mx-auto leading-relaxed">
               I don't implement solutions—I architect business empires. My clients don't just grow revenue; 
               they reshape entire industries and create market-dominating competitive moats.
             </p>
@@ -171,7 +220,7 @@ function App() {
                 metric: "Exit-optimized architecture"
               }
             ].map((item, index) => (
-              <div key={index} className="group relative p-8 bg-gradient-to-br from-gray-800/50 to-gray-900/50 rounded-2xl border border-neutral-700/50 hover:border-primary-blue/50 transition-all duration-300 hover:transform hover:-translate-y-2">
+              <div key={index} className="group relative p-8 bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl border border-gray-200/50 hover:border-primary-blue/50 transition-all duration-300 hover:transform hover:-translate-y-2">
                 <div className="absolute inset-0 bg-gradient-to-br from-primary-blue/5 to-primary-violet/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 <div className="relative z-10">
                   <div className="flex items-center mb-6">
@@ -179,10 +228,10 @@ function App() {
                       {item.icon}
                     </div>
                   </div>
-                  <h3 className="text-xl font-bold mb-4 text-white group-hover:text-primary-blue/50 transition-colors duration-300">
+                  <h3 className="text-xl font-bold mb-4 text-neutral-800 group-hover:text-primary-blue/50 transition-colors duration-300">
                     {item.title}
                   </h3>
-                  <p className="text-neutral-400 mb-6 leading-relaxed">
+                  <p className="text-neutral-800 mb-6 leading-relaxed">
                     {item.description}
                   </p>
                   <div className="text-sm font-bold gradient-text-accent">
@@ -202,105 +251,10 @@ function App() {
         </div>
       </section>
 
-      {/* Dream Outcomes Section */}
-      <section className="py-20 bg-gradient-to-b from-neutral-900 to-black">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl sm:text-5xl font-bold mb-6">
-              <span className="text-white">Imagine Your Business</span>
-              <br />
-              <span className="bg-gradient-to-r from-primary-violet to-cyan-400 bg-clip-text text-transparent">
-                Running on Autopilot
-              </span>
-            </h2>
-            <p className="text-xl text-neutral-300 max-w-3xl mx-auto leading-relaxed">
-              Here's what freedom of mind actually looks like.
-            </p>
-          </div>
 
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Before State */}
-            <div className="space-y-8">
-              <div className="text-center lg:text-left">
-                <h3 className="text-2xl font-bold text-error mb-4 flex items-center justify-center lg:justify-start gap-2">
-                  <TrendingDown className="w-6 h-6" />
-                  Before Mentis Liberum
-                </h3>
-                <p className="text-gray-400 mb-6">The daily struggle of manual operations</p>
-              </div>
-              
-              {[
-                "Drowning in repetitive tasks that steal focus from strategy",
-                "Missing opportunities because you can't respond fast enough",
-                "Working IN the business instead of ON the business",
-                "Competitors gaining ground with superior automation",
-                "Team burnout from mundane, soul-crushing manual work"
-              ].map((item, index) => (
-                <div key={index} className="flex items-start gap-4 p-4 bg-error/10 border border-error/20 rounded-lg">
-                  <div className="w-2 h-2 bg-error rounded-full mt-2 flex-shrink-0"></div>
-                  <span className="text-gray-300">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* After State */}
-            <div className="space-y-8">
-              <div className="text-center lg:text-left">
-                <h3 className="text-2xl font-bold text-success mb-4 flex items-center justify-center lg:justify-start gap-2">
-                  <TrendingUp className="w-6 h-6" />
-                  After Mentis Liberum
-                </h3>
-                <p className="text-gray-400 mb-6">The freedom of intelligent automation</p>
-              </div>
-              
-              {[
-                "AI handles routine operations while you focus on growth strategy",
-                "Never miss a lead with 24/7 intelligent response systems",
-                "Scale operations 3x faster without hiring more staff",
-                "Stay 5+ years ahead of competitors with cutting-edge automation",
-                "Team focused on high-value, creative work they actually enjoy"
-              ].map((item, index) => (
-                <div key={index} className="flex items-start gap-4 p-4 bg-success/10 border border-success/20 rounded-lg">
-                  <CheckCircle className="w-5 h-5 text-success mt-0.5 flex-shrink-0" />
-                  <span className="text-gray-300">{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Transformation Metrics */}
-          <div className="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              { metric: "70%", label: "Fewer Manual Tasks" },
-              { metric: "250%", label: "Average ROI" },
-              { metric: "40+", label: "Hours Saved Weekly" },
-              { metric: "3x", label: "Faster Growth" }
-            ].map((item, index) => (
-              <div key={index} className="text-center p-6 bg-gradient-to-br from-neutral-800/50 to-neutral-900/50 rounded-xl border border-neutral-700/50">
-                <div className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-primary-blue to-cyan-400 bg-clip-text text-transparent mb-2">
-                  {item.metric}
-                </div>
-                <div className="text-neutral-400 text-sm">
-                  {item.label}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* CTA after dream outcomes */}
-          <div className="mt-16 text-center">
-            <p className="text-lg text-gray-300 mb-6">
-              Ready to experience this transformation for your business?
-            </p>
-            <CTAButton onClick={handleModalOpen} size="lg">
-              Claim Your Freedom of Mind
-            </CTAButton>
-          </div>
-        </div>
-      </section>
 
       {/* Visual Proof Section */}
-      <VisualProof onOpenCalculator={openCalculator} />
+      <VisualProof />
 
       {/* Workflow Diagram Section */}
       <div id="workflow">
@@ -308,7 +262,7 @@ function App() {
       </div>
 
       {/* Services Section */}
-      <section id="services" className="py-20 bg-gradient-to-b from-black to-neutral-900">
+      <section id="services" className="py-20 bg-light-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl sm:text-5xl font-bold mb-6">
@@ -316,9 +270,9 @@ function App() {
                 Executive Revenue
               </span>
               <br />
-              <span className="text-white">Transformation Partnerships</span>
+              <span className="text-neutral-800">Transformation Partnerships</span>
             </h2>
-            <p className="text-xl text-neutral-300 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xl text-neutral-800 max-w-3xl mx-auto leading-relaxed">
               I architect comprehensive revenue systems that position you as the market leader. 
               These are not services—they are strategic partnerships that transform your business trajectory.
             </p>
@@ -363,7 +317,7 @@ function App() {
                 benefits: ["Monopolistic market advantages", "Competitor-proof business moats", "Industry-leading innovation"]
               }
             ].map((service, index) => (
-              <div key={index} className="group relative p-8 bg-gradient-to-br from-neutral-800/30 to-neutral-900/30 rounded-2xl border border-neutral-700/30 hover:border-primary-blue/50 transition-all duration-300 hover:transform hover:-translate-y-2">
+              <div key={index} className="group relative p-8 bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl border border-gray-200/50 hover:border-primary-blue/50 transition-all duration-300 hover:transform hover:-translate-y-2">
                 <div className="absolute inset-0 bg-gradient-to-br from-primary-blue/5 to-primary-violet/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 <div className="relative z-10">
                   <div className="flex items-center mb-6">
@@ -371,15 +325,15 @@ function App() {
                       {service.icon}
                     </div>
                   </div>
-                  <h3 className="text-xl font-bold mb-4 text-white group-hover:text-primary-blue/50 transition-colors duration-300">
+                  <h3 className="text-xl font-bold mb-4 text-neutral-800 group-hover:text-primary-blue/50 transition-colors duration-300">
                     {service.title}
                   </h3>
-                  <p className="text-gray-400 mb-6 leading-relaxed">
+                  <p className="text-neutral-800 mb-6 leading-relaxed">
                     {service.description}
                   </p>
                   <ul className="space-y-3">
                     {service.benefits.map((benefit, benefitIndex) => (
-                      <li key={benefitIndex} className="flex items-center gap-3 text-sm text-gray-300">
+                      <li key={benefitIndex} className="flex items-center gap-3 text-sm text-neutral-800">
                         <CheckCircle className="w-4 h-4 text-success flex-shrink-0" />
                         {benefit}
                       </li>
@@ -392,7 +346,7 @@ function App() {
 
           {/* CTA after services */}
           <div className="mt-16 text-center">
-            <p className="text-lg text-gray-300 mb-6">
+            <p className="text-lg text-neutral-800 mb-6">
               Ready to partner with a leader who architects business empires?
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -408,17 +362,17 @@ function App() {
       </section>
 
       {/* Social Proof Section */}
-      <section id="testimonials" className="py-20 bg-gradient-to-b from-neutral-900 to-black">
+      <section id="testimonials" className="py-20 bg-light-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl sm:text-5xl font-bold mb-6">
-              <span className="text-white">Strategic</span>
+              <span className="text-neutral-800">Strategic</span>
               <br />
               <span className="bg-gradient-to-r from-primary-blue to-primary-violet bg-clip-text text-transparent">
                 Business Transformation Leader
               </span>
             </h2>
-            <p className="text-xl text-neutral-300 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xl text-neutral-800 max-w-3xl mx-auto leading-relaxed">
               Transform from overwhelmed business owner to strategic visionary. 
               Here's what freedom of mind actually looks like.
             </p>
@@ -446,40 +400,24 @@ function App() {
                 icon: <Rocket className="w-8 h-8" />
               }
             ].map((credential, index) => (
-              <div key={index} className="p-8 bg-gradient-to-br from-neutral-800/50 to-neutral-900/50 rounded-2xl border border-neutral-700/50 group hover:border-primary-blue/30 transition-all duration-300">
+              <div key={index} className="p-8 bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl border border-gray-200/50 group hover:border-primary-blue/30 transition-all duration-300">
                 <div className="flex items-center mb-6">
                   <div className="p-3 bg-gradient-to-br from-primary-blue/20 to-primary-violet/20 rounded-xl text-primary-blue group-hover:text-primary-blue/75 transition-colors duration-300">
                     {credential.icon}
                   </div>
                 </div>
-                <h3 className="text-xl font-bold text-white mb-3">{credential.title}</h3>
+                <h3 className="text-xl font-bold text-neutral-800 mb-3">{credential.title}</h3>
                 <div className="text-sm font-medium text-primary-blue mb-4">{credential.credential}</div>
-                <p className="text-neutral-300 leading-relaxed">{credential.description}</p>
+                <p className="text-neutral-800 leading-relaxed">{credential.description}</p>
               </div>
             ))}
           </div>
 
-          {/* Trust Indicators */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {[
-              { number: "500+", label: "Processes Automated" },
-              { number: "98%", label: "Client Satisfaction" },
-              { number: "24/7", label: "Support Available" }
-            ].map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="text-3xl font-bold bg-gradient-to-r from-primary-blue to-cyan-400 bg-clip-text text-transparent mb-2">
-                  {stat.number}
-                </div>
-                <div className="text-neutral-400 text-sm">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
+
 
           {/* CTA after social proof */}
           <div className="mt-16 text-center">
-            <p className="text-xl text-neutral-300 mb-6">
+            <p className="text-xl text-neutral-800 mb-6">
               Join the leaders who've already transformed their businesses
             </p>
             <CTAButton onClick={openModal} size="lg">
@@ -491,6 +429,39 @@ function App() {
 
       {/* Blog Section */}
       <Blog onOpenModal={openModal} />
+
+      {/* Consolidated Stats and Testimonials Section */}
+      <section className="py-20 bg-light-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl sm:text-5xl font-bold mb-6">
+              <span className="text-neutral-800">Real Results, Real Businesses</span>
+            </h2>
+            <p className="text-xl text-neutral-800 max-w-3xl mx-auto leading-relaxed">
+              We have a proven track record of delivering transformative results for our clients.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+            {
+              [
+                { number: "500+", label: "Processes Automated" },
+                { number: "98%", label: "Client Satisfaction" },
+                { number: "24/7", label: "Support Available" }
+              ].map((stat, index) => (
+                <div key={index} className="text-center p-6 bg-gradient-to-br from-gray-100 to-gray-200 rounded-xl border border-gray-200">
+                  <div className="text-3xl font-bold bg-gradient-to-r from-primary-blue to-cyan-400 bg-clip-text text-transparent mb-2">
+                    {stat.number}
+                  </div>
+                  <div className="text-neutral-800 text-sm">
+                    {stat.label}
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+          <VisualProof />
+        </div>
+      </section>
       
       {/* Urgency Elements */}
       <UrgencyElements 

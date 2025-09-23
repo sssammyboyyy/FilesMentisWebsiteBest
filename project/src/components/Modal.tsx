@@ -37,11 +37,11 @@ const Modal: React.FC<ModalProps> = ({
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn"
       onClick={handleBackdropClick}
     >
-      <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-gradient-to-br from-gray-800/95 to-gray-900/95 rounded-3xl border border-gray-700/50 shadow-2xl animate-slideUp">
+      <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-gradient-to-br from-gray-100 to-gray-200 rounded-3xl border border-gray-200/50 shadow-2xl animate-slideUp">
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-6 right-6 z-10 p-2 text-gray-400 hover:text-white hover:bg-gray-700/50 rounded-full transition-all duration-300"
+          className="absolute top-6 right-6 z-10 p-2 text-neutral-800 hover:text-black hover:bg-gray-300/50 rounded-full transition-all duration-300"
           aria-label="Close modal"
         >
           <X className="w-6 h-6" />
@@ -55,27 +55,20 @@ const Modal: React.FC<ModalProps> = ({
                 Ready to Transform
               </span>
               <br />
-              <span className="text-white">Your Business?</span>
+              <span className="text-neutral-800">Your Business?</span>
             </h2>
-            <p className="text-lg text-gray-300 max-w-2xl mx-auto">
+            <p className="text-lg text-neutral-800 max-w-2xl mx-auto">
               Book your consultation today and discover how AI automation can unlock 
               your freedom of mind and accelerate your growth.
             </p>
             
-            {/* Limited Time Offer Banner */}
-            <div className="mt-6 inline-flex items-center gap-3 bg-gradient-to-r from-orange-500/20 to-red-500/20 border border-orange-500/40 rounded-full px-6 py-3">
-              <div className="w-2 h-2 bg-orange-400 rounded-full animate-ping"></div>
-              <span className="text-orange-200 font-medium text-sm">
-                🔥 FREE $5,000 AI Readiness Assessment (Limited Time)
-              </span>
-            </div>
           </div>
 
           {/* Form */}
           <form onSubmit={onFormSubmit} className="space-y-6">
             <div className="grid md:grid-cols-2 gap-6">
               <div>
-                <label htmlFor="modal-name" className="block text-sm font-medium text-gray-300 mb-2">
+                <label htmlFor="modal-name" className="block text-sm font-medium text-neutral-800 mb-2">
                   Full Name *
                 </label>
                 <input
@@ -85,13 +78,13 @@ const Modal: React.FC<ModalProps> = ({
                   required
                   value={formData.name}
                   onChange={onFormChange}
-                  className="w-full px-4 py-3 bg-gray-800/50 border border-gray-600/50 rounded-lg text-white placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300"
+                  className="w-full px-4 py-3 bg-gray-200/50 border border-gray-300/50 rounded-lg text-neutral-800 placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300"
                   placeholder="Your full name"
                 />
               </div>
               
               <div>
-                <label htmlFor="modal-email" className="block text-sm font-medium text-gray-300 mb-2">
+                <label htmlFor="modal-email" className="block text-sm font-medium text-neutral-800 mb-2">
                   Email Address *
                 </label>
                 <input
@@ -101,14 +94,14 @@ const Modal: React.FC<ModalProps> = ({
                   required
                   value={formData.email}
                   onChange={onFormChange}
-                  className="w-full px-4 py-3 bg-gray-800/50 border border-gray-600/50 rounded-lg text-white placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300"
+                  className="w-full px-4 py-3 bg-gray-200/50 border border-gray-300/50 rounded-lg text-neutral-800 placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300"
                   placeholder="your@company.com"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="modal-website" className="block text-sm font-medium text-gray-300 mb-2">
+              <label htmlFor="modal-website" className="block text-sm font-medium text-neutral-800 mb-2">
                 Company Website
               </label>
               <input
@@ -117,14 +110,14 @@ const Modal: React.FC<ModalProps> = ({
                 name="website"
                 value={formData.website}
                 onChange={onFormChange}
-                className="w-full px-4 py-3 bg-gray-800/50 border border-gray-600/50 rounded-lg text-white placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300"
+                className="w-full px-4 py-3 bg-gray-200/50 border border-gray-300/50 rounded-lg text-neutral-800 placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300"
                 placeholder="https://yourcompany.com"
               />
             </div>
 
             <div className="grid md:grid-cols-2 gap-6">
               <div>
-                <label htmlFor="modal-services" className="block text-sm font-medium text-gray-300 mb-2">
+                <label htmlFor="modal-services" className="block text-sm font-medium text-neutral-800 mb-2">
                   Services of Interest *
                 </label>
                 <select
@@ -133,7 +126,7 @@ const Modal: React.FC<ModalProps> = ({
                   required
                   value={formData.services}
                   onChange={onFormChange}
-                  className="w-full px-4 py-3 bg-gray-800/50 border border-gray-600/50 rounded-lg text-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300"
+                  className="w-full px-4 py-3 bg-gray-200/50 border border-gray-300/50 rounded-lg text-neutral-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300"
                 >
                   <option value="">Select a service</option>
                   <option value="automation">Process Automation</option>
@@ -147,7 +140,7 @@ const Modal: React.FC<ModalProps> = ({
               </div>
 
               <div>
-                <label htmlFor="modal-timeline" className="block text-sm font-medium text-gray-300 mb-2">
+                <label htmlFor="modal-timeline" className="block text-sm font-medium text-neutral-800 mb-2">
                   Project Timeline
                 </label>
                 <select
@@ -155,7 +148,7 @@ const Modal: React.FC<ModalProps> = ({
                   name="timeline"
                   value={formData.timeline}
                   onChange={onFormChange}
-                  className="w-full px-4 py-3 bg-gray-800/50 border border-gray-600/50 rounded-lg text-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300"
+                  className="w-full px-4 py-3 bg-gray-200/50 border border-gray-300/50 rounded-lg text-neutral-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300"
                 >
                   <option value="">Select timeline</option>
                   <option value="immediate">Start immediately</option>
@@ -168,7 +161,7 @@ const Modal: React.FC<ModalProps> = ({
             </div>
 
             <div>
-              <label htmlFor="modal-budget" className="block text-sm font-medium text-gray-300 mb-2">
+              <label htmlFor="modal-budget" className="block text-sm font-medium text-neutral-800 mb-2">
                 Investment Budget
               </label>
               <select
@@ -176,7 +169,7 @@ const Modal: React.FC<ModalProps> = ({
                 name="budget"
                 value={formData.budget}
                 onChange={onFormChange}
-                className="w-full px-4 py-3 bg-gray-800/50 border border-gray-600/50 rounded-lg text-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300"
+                className="w-full px-4 py-3 bg-gray-200/50 border border-gray-300/50 rounded-lg text-neutral-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300"
               >
                 <option value="">Select budget range</option>
                 <option value="under-15k">Under $15,000</option>
@@ -188,7 +181,7 @@ const Modal: React.FC<ModalProps> = ({
             </div>
 
             <div>
-              <label htmlFor="modal-systemDescription" className="block text-sm font-medium text-gray-300 mb-2">
+              <label htmlFor="modal-systemDescription" className="block text-sm font-medium text-neutral-800 mb-2">
                 Current System & Challenges
               </label>
               <textarea
@@ -197,7 +190,7 @@ const Modal: React.FC<ModalProps> = ({
                 rows={4}
                 value={formData.systemDescription}
                 onChange={onFormChange}
-                className="w-full px-4 py-3 bg-gray-800/50 border border-gray-600/50 rounded-lg text-white placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300 resize-none"
+                className="w-full px-4 py-3 bg-gray-200/50 border border-gray-300/50 rounded-lg text-neutral-800 placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300 resize-none"
                 placeholder="Tell us about your current operations, biggest challenges, and what you'd like to achieve..."
               ></textarea>
             </div>

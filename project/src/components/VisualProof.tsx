@@ -57,16 +57,16 @@ const ProcessStep = ({ step, title, description, isActive }: {
   isActive: boolean;
 }) => (
   <div className={`relative flex items-start gap-4 p-6 rounded-xl transition-all duration-300 ${
-    isActive ? 'bg-gradient-to-br from-blue-500/10 to-violet-500/10 border border-blue-500/30' : 'bg-gray-800/30 border border-gray-700/30'
+    isActive ? 'bg-gradient-to-br from-blue-100 to-violet-100 border border-blue-200/50' : 'bg-gray-100 border border-gray-200/50'
   }`}>
     <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg ${
-      isActive ? 'gradient-accent text-white' : 'bg-gray-700 text-gray-300'
+      isActive ? 'gradient-accent text-white' : 'bg-gray-200 text-neutral-800'
     }`}>
       {step}
     </div>
     <div>
-      <h4 className={`font-semibold mb-2 ${isActive ? 'text-white' : 'text-gray-300'}`}>{title}</h4>
-      <p className="text-gray-400 text-sm leading-relaxed">{description}</p>
+      <h4 className={`font-semibold mb-2 ${isActive ? 'text-neutral-800' : 'text-neutral-800'}`}>{title}</h4>
+      <p className="text-neutral-800 text-sm leading-relaxed">{description}</p>
     </div>
     {isActive && (
       <div className="absolute top-4 right-4">
@@ -76,9 +76,7 @@ const ProcessStep = ({ step, title, description, isActive }: {
   </div>
 );
 
-interface VisualProofProps {
-  onOpenCalculator?: () => void;
-}
+interface VisualProofProps {}
 
 const VisualProof: React.FC<VisualProofProps> = ({ onOpenCalculator }) => {
   const [activeCase, setActiveCase] = React.useState(0);
@@ -99,16 +97,16 @@ const VisualProof: React.FC<VisualProofProps> = ({ onOpenCalculator }) => {
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-b from-black to-gray-900">
+    <section className="py-20 bg-light-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="text-4xl sm:text-5xl font-bold mb-6">
-            <span className="text-white">Real Results from</span>
+            <span className="text-neutral-800">Real Results from</span>
             <br />
             <span className="gradient-text-accent">Real Clients</span>
           </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto text-enhanced">
+          <p className="text-xl text-neutral-800 max-w-3xl mx-auto text-enhanced">
             See exactly how we've transformed businesses like yours with measurable, 
             documented success stories and proven methodologies.
           </p>
@@ -124,7 +122,7 @@ const VisualProof: React.FC<VisualProofProps> = ({ onOpenCalculator }) => {
                 className={`px-6 py-3 rounded-full font-medium transition-all duration-300 ${
                   activeCase === index 
                     ? 'gradient-accent text-white shadow-lg' 
-                    : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
+                    : 'bg-gray-200 text-neutral-800 hover:bg-gray-300'
                 }`}
               >
                 {study.company}
@@ -132,47 +130,47 @@ const VisualProof: React.FC<VisualProofProps> = ({ onOpenCalculator }) => {
             ))}
           </div>
 
-          <div className="bg-gradient-to-br from-gray-800/50 to-gray-900/50 rounded-2xl border border-gray-700/50 p-8 md:p-12">
+          <div className="bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl border border-gray-200/50 p-8 md:p-12">
             <div className="grid lg:grid-cols-2 gap-12">
               {/* Case Study Details */}
               <div className="space-y-6">
                 <div>
                   <div className="flex items-center gap-3 mb-4">
-                    <h3 className="text-2xl font-bold text-white">{caseStudies[activeCase].company}</h3>
+                    <h3 className="text-2xl font-bold text-neutral-800">{caseStudies[activeCase].company}</h3>
                     <span className="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm">
                       {caseStudies[activeCase].industry}
                     </span>
                   </div>
-                  <p className="text-gray-300 text-enhanced">{caseStudies[activeCase].challenge}</p>
+                  <p className="text-neutral-800 text-enhanced">{caseStudies[activeCase].challenge}</p>
                 </div>
 
                 <div>
-                  <h4 className="font-semibold text-white mb-2">Our Solution</h4>
-                  <p className="text-gray-300 text-enhanced">{caseStudies[activeCase].solution}</p>
+                  <h4 className="font-semibold text-neutral-800 mb-2">Our Solution</h4>
+                  <p className="text-neutral-800 text-enhanced">{caseStudies[activeCase].solution}</p>
                 </div>
 
                 <div>
-                  <h4 className="font-semibold text-white mb-4">Results Achieved</h4>
+                  <h4 className="font-semibold text-neutral-800 mb-4">Results Achieved</h4>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     {caseStudies[activeCase].results.map((result, idx) => (
-                      <div key={idx} className="bg-gradient-to-br from-gray-700/50 to-gray-800/50 rounded-lg p-4 text-center">
+                      <div key={idx} className="bg-gradient-to-br from-gray-200 to-gray-300 rounded-lg p-4 text-center">
                         <div className="text-blue-400 mb-2 flex justify-center">{result.icon}</div>
                         <div className="text-2xl font-bold gradient-text-accent mb-1">{result.metric}</div>
-                        <div className="text-sm text-gray-400">{result.improvement}</div>
+                        <div className="text-sm text-neutral-800">{result.improvement}</div>
                       </div>
                     ))}
                   </div>
                 </div>
 
                 <blockquote className="bg-gradient-to-r from-blue-500/10 to-violet-500/10 border-l-4 border-blue-500 pl-6 py-4">
-                  <p className="text-gray-300 italic mb-3 text-enhanced">"{caseStudies[activeCase].quote}"</p>
+                  <p className="text-neutral-800 italic mb-3 text-enhanced">"{caseStudies[activeCase].quote}"</p>
                   <div className="text-sm">
-                    <div className="font-semibold text-white">{caseStudies[activeCase].author}</div>
-                    <div className="text-gray-400">{caseStudies[activeCase].position}, {caseStudies[activeCase].company}</div>
+                    <div className="font-semibold text-neutral-800">{caseStudies[activeCase].author}</div>
+                    <div className="text-neutral-800">{caseStudies[activeCase].position}, {caseStudies[activeCase].company}</div>
                   </div>
                 </blockquote>
 
-                <div className="flex items-center gap-2 text-sm text-gray-400">
+                <div className="flex items-center gap-2 text-sm text-neutral-800">
                   <Clock className="w-4 h-4" />
                   <span>Completed in {caseStudies[activeCase].timeline}</span>
                 </div>
@@ -180,7 +178,7 @@ const VisualProof: React.FC<VisualProofProps> = ({ onOpenCalculator }) => {
 
               {/* Visual Process Flow */}
               <div>
-                <h4 className="font-semibold text-white mb-6">Our Proven Process</h4>
+                <h4 className="font-semibold text-neutral-800 mb-6">Our Proven Process</h4>
                 <div className="space-y-4">
                   {processSteps.map((step, index) => (
                     <ProcessStep
@@ -197,39 +195,14 @@ const VisualProof: React.FC<VisualProofProps> = ({ onOpenCalculator }) => {
           </div>
         </div>
 
-        {/* Before/After Comparison */}
-        <div className="grid lg:grid-cols-2 gap-12 mb-16">
-          {/* Before State */}
-          <div className="bg-gradient-to-br from-red-900/20 to-red-800/20 border border-red-500/30 rounded-2xl p-8">
-            <h3 className="text-2xl font-bold text-red-400 mb-6 flex items-center gap-2">
-              <div className="w-3 h-3 bg-red-400 rounded-full"></div>
-              Before Automation
-            </h3>
-            <div className="space-y-4">
-              {[
-                "Manual processes consuming 40+ hours weekly",
-                "Human errors causing customer dissatisfaction",
-                "Inconsistent service delivery and quality",
-                "Scaling limited by available workforce",
-                "Revenue plateauing despite market growth"
-              ].map((item, index) => (
-                <div key={index} className="flex items-start gap-3 p-3 bg-red-900/20 rounded-lg">
-                  <div className="w-2 h-2 bg-red-400 rounded-full mt-2 flex-shrink-0"></div>
-                  <span className="text-gray-300">{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
 
-          {/* After State */}
-          <div className="bg-gradient-to-br from-green-900/20 to-green-800/20 border border-green-500/30 rounded-2xl p-8">
+        <div className="bg-gradient-to-br from-green-900/20 to-green-800/20 border border-green-500/30 rounded-2xl p-8">
             <h3 className="text-2xl font-bold text-green-400 mb-6 flex items-center gap-2">
               <div className="w-3 h-3 bg-green-400 rounded-full"></div>
               After Automation
             </h3>
             <div className="space-y-4">
-              {[
-                "AI handles 70% of tasks with 99.9% accuracy",
+              {[n                "AI handles 70% of tasks with 99.9% accuracy",
                 "Consistent, premium experience for every customer",
                 "Predictable, scalable service delivery",
                 "Growth limited only by market opportunity",
@@ -242,26 +215,6 @@ const VisualProof: React.FC<VisualProofProps> = ({ onOpenCalculator }) => {
               ))}
             </div>
           </div>
-        </div>
-
-        {/* ROI Calculator Teaser */}
-        <div className="bg-gradient-to-br from-gray-800/50 to-gray-900/50 rounded-2xl border border-gray-700/50 p-8 text-center">
-          <h3 className="text-2xl font-bold mb-4">
-            <span className="text-white">Calculate Your</span>{' '}
-            <span className="gradient-text-accent">Potential ROI</span>
-          </h3>
-          <p className="text-gray-300 mb-6 max-w-2xl mx-auto text-enhanced">
-            Discover how much time and money AI automation could save your business with our interactive ROI calculator.
-          </p>
-          <button 
-            onClick={onOpenCalculator}
-            className="group bg-gradient-to-r from-orange-500 to-green-500 px-8 py-4 rounded-full font-semibold text-white hover:shadow-2xl hover:shadow-orange-500/25 transition-all duration-300 transform hover:scale-105"
-          >
-            <span className="flex items-center gap-2">
-              Launch ROI Calculator
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
-            </span>
-          </button>
         </div>
       </div>
     </section>

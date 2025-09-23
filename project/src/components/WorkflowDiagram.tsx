@@ -21,10 +21,10 @@ const WorkflowStep = ({
   <div className={`relative ${className}`}>
     <div className={`flex flex-col items-center p-6 rounded-2xl transition-all duration-500 ${
       isActive 
-        ? 'bg-gradient-to-br from-orange-500/20 to-green-500/20 border-2 border-orange-500/40 shadow-lg shadow-orange-500/20 scale-105' 
+        ? 'bg-gradient-to-br from-orange-100 to-green-100 border-2 border-orange-200/50 shadow-lg shadow-orange-500/20 scale-105' 
         : isCompleted
-          ? 'bg-gradient-to-br from-green-500/10 to-green-400/10 border border-green-500/30'
-          : 'bg-gradient-to-br from-gray-800/50 to-gray-900/50 border border-gray-700/50 hover:border-blue-500/30'
+          ? 'bg-gradient-to-br from-green-100 to-green-200 border border-green-200/50'
+          : 'bg-gradient-to-br from-gray-100 to-gray-200 border border-gray-200/50 hover:border-blue-200/50'
     }`}>
       {/* Step Number and Icon */}
       <div className={`relative w-16 h-16 rounded-full flex items-center justify-center mb-4 ${
@@ -32,7 +32,7 @@ const WorkflowStep = ({
           ? 'gradient-accent text-white' 
           : isCompleted
             ? 'bg-green-500 text-white'
-            : 'bg-gradient-to-br from-blue-500/20 to-violet-500/20 text-blue-400'
+            : 'bg-gradient-to-br from-blue-100 to-violet-100 text-blue-400'
       }`}>
         {isCompleted ? <CheckCircle className="w-8 h-8" /> : icon}
         <div className={`absolute -top-2 -right-2 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
@@ -40,7 +40,7 @@ const WorkflowStep = ({
             ? 'bg-orange-500 text-white' 
             : isCompleted
               ? 'bg-green-500 text-white'
-              : 'bg-gray-700 text-gray-300'
+              : 'bg-gray-200 text-neutral-800'
         }`}>
           {step}
         </div>
@@ -48,12 +48,12 @@ const WorkflowStep = ({
       
       {/* Content */}
       <h4 className={`text-lg font-bold text-center mb-2 ${
-        isActive ? 'text-white' : isCompleted ? 'text-green-100' : 'text-gray-200'
+        isActive ? 'text-neutral-800' : isCompleted ? 'text-green-800' : 'text-neutral-800'
       }`}>
         {title}
       </h4>
       <p className={`text-sm text-center ${
-        isActive ? 'text-gray-200' : 'text-gray-400'
+        isActive ? 'text-neutral-800' : 'text-neutral-800'
       } text-enhanced`}>
         {description}
       </p>
@@ -76,79 +76,7 @@ const WorkflowArrow = ({ isActive = false }: { isActive?: boolean }) => (
   </div>
 );
 
-const ProblemSolutionDiagram = () => {
-  const problems = [
-    { icon: <AlertTriangle className="w-6 h-6" />, title: "Manual Bottlenecks", description: "Repetitive tasks consuming valuable time" },
-    { icon: <RefreshCw className="w-6 h-6" />, title: "Inconsistent Quality", description: "Human errors affecting deliverables" },
-    { icon: <TrendingUp className="w-6 h-6" />, title: "Scaling Limitations", description: "Growth constrained by workforce" }
-  ];
 
-  const solutions = [
-    { icon: <Brain className="w-6 h-6" />, title: "AI Automation", description: "Smart systems handling routine work" },
-    { icon: <CheckCircle className="w-6 h-6" />, title: "Consistent Excellence", description: "99.9% accuracy across all processes" },
-    { icon: <Zap className="w-6 h-6" />, title: "Unlimited Scale", description: "Growth limited only by opportunity" }
-  ];
-
-  return (
-    <div className="bg-gradient-to-br from-gray-800/30 to-gray-900/30 rounded-2xl border border-gray-700/50 p-8">
-      <h3 className="text-2xl font-bold text-center mb-8">
-        <span className="text-white">From Problems to</span>{' '}
-        <span className="gradient-text-accent">Solutions</span>
-      </h3>
-
-      <div className="grid lg:grid-cols-2 gap-12 items-center">
-        {/* Problems Side */}
-        <div>
-          <h4 className="text-lg font-bold text-red-400 mb-6 text-center">Current Challenges</h4>
-          <div className="space-y-4">
-            {problems.map((problem, index) => (
-              <div key={index} className="flex items-center gap-4 p-4 bg-red-900/10 border border-red-500/20 rounded-lg">
-                <div className="flex-shrink-0 w-12 h-12 bg-red-500/20 rounded-full flex items-center justify-center text-red-400">
-                  {problem.icon}
-                </div>
-                <div>
-                  <h5 className="font-semibold text-white mb-1">{problem.title}</h5>
-                  <p className="text-sm text-gray-300">{problem.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Arrow - Hidden on mobile, elegant on desktop */}
-        <div className="hidden lg:flex justify-center">
-          <div className="relative">
-            <ArrowRight className="w-8 h-8 text-orange-400/70" />
-            <div className="absolute -top-1 -right-1 w-2 h-2 bg-orange-400 rounded-full animate-pulse"></div>
-          </div>
-        </div>
-        
-        {/* Mobile separator */}
-        <div className="lg:hidden flex justify-center py-4">
-          <div className="w-px h-8 bg-gradient-to-b from-orange-400/50 to-green-400/50"></div>
-        </div>
-
-        {/* Solutions Side */}
-        <div>
-          <h4 className="text-lg font-bold text-green-400 mb-6 text-center">AI-Powered Solutions</h4>
-          <div className="space-y-4">
-            {solutions.map((solution, index) => (
-              <div key={index} className="flex items-center gap-4 p-4 bg-green-900/10 border border-green-500/20 rounded-lg">
-                <div className="flex-shrink-0 w-12 h-12 bg-green-500/20 rounded-full flex items-center justify-center text-green-400">
-                  {solution.icon}
-                </div>
-                <div>
-                  <h5 className="font-semibold text-white mb-1">{solution.title}</h5>
-                  <p className="text-sm text-gray-300">{solution.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
 
 const WorkflowDiagram: React.FC = () => {
   const [activeStep, setActiveStep] = React.useState(1);
@@ -209,29 +137,26 @@ const WorkflowDiagram: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-b from-gray-900 to-black">
+    <section className="py-20 bg-light-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="text-4xl sm:text-5xl font-bold mb-6">
-            <span className="text-white">How We</span>{' '}
+            <span className="text-neutral-800">How We</span>{' '}
             <span className="gradient-text-accent">Transform</span>{' '}
-            <span className="text-white">Your Business</span>
+            <span className="text-neutral-800">Your Business</span>
           </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto text-enhanced">
+          <p className="text-xl text-neutral-800 max-w-3xl mx-auto text-enhanced">
             Our proven methodology ensures successful AI implementation with measurable results at every stage.
           </p>
         </div>
 
-        {/* Problem-Solution Diagram */}
-        <div className="mb-20">
-          <ProblemSolutionDiagram />
-        </div>
+
 
         {/* Interactive Workflow */}
         <div className="mb-16">
           <h3 className="text-3xl font-bold text-center mb-12">
-            <span className="text-white">Our Proven</span>{' '}
+            <span className="text-neutral-800">Our Proven</span>{' '}
             <span className="gradient-text-accent">6-Step Process</span>
           </h3>
 
@@ -272,7 +197,7 @@ const WorkflowDiagram: React.FC = () => {
                   />
                   {index < workflowSteps.length - 1 && (
                     <div className="flex justify-center py-2">
-                      <div className="w-px h-6 bg-gradient-to-b from-gray-600 to-transparent"></div>
+                      <div className="w-px h-6 bg-gradient-to-b from-gray-200 to-transparent"></div>
                     </div>
                   )}
                 </div>
@@ -282,9 +207,9 @@ const WorkflowDiagram: React.FC = () => {
         </div>
 
         {/* Timeline with Deliverables */}
-        <div className="bg-gradient-to-br from-gray-800/30 to-gray-900/30 rounded-2xl border border-gray-700/50 p-8">
+        <div className="bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl border border-gray-200/50 p-8">
           <h3 className="text-2xl font-bold text-center mb-8">
-            <span className="text-white">Typical</span>{' '}
+            <span className="text-neutral-800">Typical</span>{' '}
             <span className="gradient-text-accent">Implementation Timeline</span>
           </h3>
 
@@ -319,8 +244,8 @@ const WorkflowDiagram: React.FC = () => {
                 }`}>
                   {timeline.phase}
                 </div>
-                <h4 className="text-xl font-bold text-white mb-4">{timeline.title}</h4>
-                <ul className="space-y-2 text-sm text-gray-300">
+                <h4 className="text-xl font-bold text-neutral-800 mb-4">{timeline.title}</h4>
+                <ul className="space-y-2 text-sm text-neutral-800">
                   {timeline.deliverables.map((deliverable, idx) => (
                     <li key={idx} className="flex items-center gap-2 justify-center">
                       <CheckCircle className="w-4 h-4 text-green-400 flex-shrink-0" />
